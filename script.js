@@ -76,6 +76,35 @@ function makeElement(tag, className, text) {
   return el;
 }
 
+const repositoryIcons = {
+  answerbubble: { emoji: "💬" },
+  Areada: { image: "https://raw.githubusercontent.com/arfoxcode/Areada/main/assets/areada_icon_main_512.png", emoji: "🧭" },
+  arfoxcode: { emoji: "⌘" },
+  "arfoxcode.github.io": { emoji: "🌐" },
+  assistive: { image: "https://raw.githubusercontent.com/arfoxcode/assistive/main/docs/icon.jpg", emoji: "🫧" },
+  assistive_touch: { emoji: "👆" },
+  "backup-gdrive": { emoji: "☁️" },
+  "floating-ebook-reader": { emoji: "📚" },
+  "notif-logs": { emoji: "🔔" },
+  "novelringan-reader-flask": { emoji: "📖" },
+  "rotation-lock": { emoji: "🔒" }
+};
+
+function createRepositoryIcon(repo) {
+  const icon = makeElement("div", "repo-app-icon");
+  const config = repositoryIcons[repo.name] || { emoji: "📦" };
+  if (config.image) {
+    const image = document.createElement("img");
+    image.src = config.image;
+    image.alt = "Ikon " + repo.name;
+    image.loading = "lazy";
+    image.onerror = () => icon.replaceChildren(makeElement("span", "", config.emoji));
+    icon.appendChild(image);
+  } else {
+    icon.appendChild(makeElement("span", "", config.emoji));
+  }
+  return icon;
+}
 function renderRepositories() {
   const list = document.getElementById("repo-list");
   const search = document.getElementById("repo-search");
@@ -99,6 +128,7 @@ function renderRepositories() {
 
   filtered.forEach((repo) => {
     const card = makeElement("article", "card repo-card");
+    const icon = createRepositoryIcon(repo);
     const title = makeElement("h3", "", repo.name);
     const description = makeElement("p", "", repo.description || t("repo_no_description"));
     const meta = makeElement("div", "repo-meta");
@@ -121,7 +151,7 @@ function renderRepositories() {
     link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", t("repo_open") + ": " + repo.name);
 
-    card.append(title, description, meta);
+    card.append(icon, title, description, meta);
     if (tags.childElementCount) card.append(tags);
     card.append(link);
     list.appendChild(card);
