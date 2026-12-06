@@ -1,91 +1,192 @@
-# Arfoxcode GitHub Page
+# Arfoxcode GitHub Pages
 
-Simple bilingual GitHub Pages site for `arfoxcode`.
+A lightweight, bilingual portfolio and project hub for **Arfoxcode**.
 
-## Displayed Projects
+🌐 **Live site:** https://arfoxcode.github.io/  
+💻 **Source code:** https://github.com/arfoxcode/arfoxcode.github.io
 
-- Notif Logs
-- Novel Reader & Downloader
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-success?logo=github)](https://arfoxcode.github.io/)
+[![Languages](https://img.shields.io/badge/languages-Indonesian%20%7C%20English-blue)](https://arfoxcode.github.io/)
 
-`Notif Forwarder` has been removed from this version.
+---
 
-## Languages
+## 🇮🇩 Bahasa Indonesia
 
-The page supports:
+### Tentang proyek
 
-- Indonesian
-- English
+Website statis ini menjadi halaman profil dan pusat informasi proyek Arfoxcode. Isinya berfokus pada pengembangan Android, Kotlin, utilitas, eksperimen Termux, dan proyek open source.
 
-The visitor can switch language using the `ID / EN` button. The selected language is saved in the browser using `localStorage`.
+Halaman dibuat dengan HTML, CSS, dan JavaScript murni. Tidak memerlukan framework, proses build, database, atau backend untuk dijalankan.
 
-## Structure
+### Proyek yang ditampilkan
+
+#### 1. Notif Logs
+Aplikasi Android untuk merekam, mengelola, memfilter, dan mencari riwayat notifikasi.
+
+Fokus fitur yang ditampilkan:
+- Tampilan riwayat bergaya percakapan.
+- Pencatatan dan pencarian notifikasi.
+- Filter serta pengelolaan whitelist/blacklist.
+- Dark mode dan halaman informasi aplikasi.
+
+**Teknologi:** Android, Kotlin, Notification Listener.
+
+#### 2. Novel Reader & Downloader
+Konsep aplikasi pembaca dan pengunduh novel untuk sumber yang legal, dengan pendekatan server lokal atau aplikasi Android.
+
+Fokus fitur yang ditampilkan:
+- Membaca dan menyimpan chapter.
+- Riwayat membaca.
+- Backup dan restore.
+- Ekspor EPUB.
+
+**Teknologi:** Reader App, Flask, Termux.
+
+> Catatan: bagian proyek di halaman ini merupakan ringkasan portofolio. Ketersediaan fitur dan status pengembangan masing-masing aplikasi dapat berubah.
+
+### Fitur website
+
+- Konten dalam Bahasa Indonesia dan English.
+- Tombol **ID / EN** untuk mengganti bahasa.
+- Preferensi bahasa disimpan di browser menggunakan `localStorage`.
+- Bahasa awal mengikuti preferensi bahasa browser, dengan fallback ke English.
+- Tahun footer diperbarui otomatis menggunakan JavaScript.
+- Layout responsif untuk desktop dan perangkat seluler.
+- Metadata SEO, Open Graph, Twitter Card, canonical URL, dan structured data JSON-LD.
+- `robots.txt` dan `sitemap.xml` untuk membantu proses pengindeksan.
+
+### Teknologi
+
+| Teknologi | Penggunaan |
+| --- | --- |
+| HTML5 | Struktur halaman |
+| CSS3 | Layout, tema, dan responsivitas |
+| JavaScript | Penggantian bahasa dan tahun footer |
+| GitHub Pages | Hosting website statis |
+
+### Struktur repository
 
 ```text
 .
-├── index.html
-├── style.css
-├── script.js
-├── robots.txt
-├── sitemap.xml
+├── index.html          # Konten dan metadata halaman
+├── style.css           # Tema dan responsive layout
+├── script.js           # Terjemahan ID/EN dan interaksi
+├── robots.txt          # Aturan crawler
+├── sitemap.xml         # Sitemap website
 └── assets/
-    ├── favicon.svg
-    └── og-cover.svg
+    ├── favicon.svg     # Ikon website
+    └── og-cover.svg    # Gambar preview Open Graph
 ```
 
-## Upload to GitHub Pages
+### Menjalankan secara lokal
 
-Create a repository named:
+Tidak ada dependency yang perlu diinstal. Clone repository, lalu buka `index.html` di browser.
 
 ```bash
-arfoxcode.github.io
+git clone https://github.com/arfoxcode/arfoxcode.github.io.git
+cd arfoxcode.github.io
 ```
 
-Then upload all files into that repository.
-
-## Upload commands from Termux / Linux
+Opsional, jalankan server lokal sederhana dari direktori proyek:
 
 ```bash
-cd arfoxcode-github-page-v3-bilingual
-
-git init
-git branch -M main
-git add .
-git commit -m "Create bilingual Arfoxcode page"
-
-git remote add origin https://github.com/arfoxcode/arfoxcode.github.io.git
-git push -u origin main
+python3 -m http.server 8000
 ```
 
-If the repository already exists and the remote is already configured:
+Kemudian buka http://localhost:8000/.
 
-```bash
-git add .
-git commit -m "Update bilingual project page"
-git push
-```
+### Deploy ke GitHub Pages
 
-Open:
+Repository ini menggunakan pola penamaan GitHub Pages untuk situs pengguna:
 
-```text
+`arfoxcode.github.io`
+
+1. Push perubahan ke branch `main`.
+2. Buka **Settings → Pages** pada repository.
+3. Pada **Build and deployment**, pilih **Deploy from a branch**.
+4. Pilih branch `main` dan folder `/(root)`.
+5. Simpan pengaturan dan tunggu proses deployment selesai.
+
+Website akan tersedia di:
+
 https://arfoxcode.github.io/
+
+Contoh alur update:
+
+```bash
+git add .
+git commit -m "Update Arfoxcode website"
+git push origin main
 ```
 
-If it does not appear, check:
+### SEO dan pemeliharaan
 
-```text
-Repository > Settings > Pages > Build and deployment
-Source: Deploy from a branch
-Branch: main
-Folder: /root
+Jika alamat website atau struktur halaman berubah, periksa dan perbarui:
+- canonical URL dan metadata Open Graph/Twitter di `index.html`;
+- URL website di structured data JSON-LD;
+- alamat sitemap pada `robots.txt`;
+- URL dan tanggal `lastmod` pada `sitemap.xml`.
+
+---
+
+## 🇬🇧 English
+
+### About
+
+This static website is Arfoxcode's profile and project hub. It highlights Android development, Kotlin utilities, Termux experiments, and open-source work.
+
+The site uses plain HTML, CSS, and JavaScript. No framework, build process, database, or backend is required.
+
+### Featured projects
+
+- **Notif Logs:** An Android notification-history app concept focused on recording, filtering, managing, and searching notifications.  
+  **Technologies:** Android, Kotlin, Notification Listener.
+- **Novel Reader & Downloader:** A reader/downloader project concept for legally available novels, with local-server or Android-app approaches. Planned areas include chapter saving, reading history, backup/restore, and EPUB export.  
+  **Technologies:** Reader App, Flask, Termux.
+
+Project descriptions are portfolio summaries. Features and development status may change over time.
+
+### Website features
+
+- Indonesian and English content.
+- ID / EN language switcher.
+- Language preference stored in browser `localStorage`.
+- Initial language selected from the browser preference, falling back to English.
+- Automatically updated footer year.
+- Responsive desktop and mobile layout.
+- SEO metadata, Open Graph, Twitter Card, canonical URL, and JSON-LD structured data.
+- Crawler guidance and sitemap.
+
+### Local development
+
+No dependencies are required.
+
+```bash
+git clone https://github.com/arfoxcode/arfoxcode.github.io.git
+cd arfoxcode.github.io
+python3 -m http.server 8000
 ```
 
-## SEO included
+Open http://localhost:8000/ in your browser. You can also open `index.html` directly.
 
-- Title and meta description
-- Meta keywords
-- Open Graph preview
-- Twitter card
-- Canonical URL
-- JSON-LD schema
-- robots.txt
-- sitemap.xml
+### Deployment
+
+The repository is configured for GitHub Pages. Push to `main`, then verify **Settings → Pages → Deploy from a branch → main → /(root)**.
+
+Live website: https://arfoxcode.github.io/
+
+### Repository layout
+
+See the structure listed in the Indonesian section above.
+
+---
+
+## Contact
+
+- GitHub: https://github.com/arfoxcode
+- Instagram: https://instagram.com/arfoxcode
+- Website: https://arfoxcode.github.io/
+
+---
+
+Built with plain HTML, CSS, and JavaScript. Small, direct, and easy to maintain.
