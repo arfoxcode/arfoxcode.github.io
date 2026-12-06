@@ -106,46 +106,20 @@
       <div class="section-head">
         <p class="eyebrow" data-i18n="projects_eyebrow">Project</p>
         <h2 data-i18n="projects_title">Proyek buatan Arfoxcode</h2>
-        <p class="section-note" data-i18n="projects_note">Beberapa masih berkembang, karena software yang langsung sempurna cuma ada di brosur investor.</p>
+        <p class="section-note" data-i18n="projects_note">Daftar ini diambil langsung dari GitHub dan diperbarui otomatis saat halaman dibuka.</p>
       </div>
 
-      <div class="grid two">
-        <article class="card project featured">
-          <div class="project-top">
-            <span class="project-icon">🔔</span>
-            <span class="status" data-i18n="notif_status">Aktif dikembangkan</span>
-          </div>
-          <h3>Notif Logs</h3>
-          <p data-i18n="notif_desc">
-            Aplikasi Android untuk merekam, mengelola, memfilter, dan mencari riwayat notifikasi.
-            Fokusnya pada tampilan seperti chat, pencatatan yang tahan banting, filter log,
-            whitelist/blacklist, dark mode, dan halaman About.
-          </p>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Kotlin</span>
-            <span class="tag">Notification Listener</span>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="project-top">
-            <span class="project-icon">📚</span>
-            <span class="status" data-i18n="novel_status">Reader</span>
-          </div>
-          <h3>Novel Reader & Downloader</h3>
-          <p data-i18n="novel_desc">
-            Reader dan downloader novel legal dengan konsep server lokal atau aplikasi Android.
-            Dibuat untuk membaca lebih nyaman, menyimpan chapter, history baca,
-            backup/restore, dan ekspor EPUB.
-          </p>
-          <div class="tags">
-            <span class="tag">Reader App</span>
-            <span class="tag">Flask</span>
-            <span class="tag">Termux</span>
-          </div>
-        </article>
+      <div class="repo-toolbar">
+        <p id="repo-count" class="section-note" data-i18n="repo_loading" aria-live="polite">Memuat repository publik...</p>
+        <label class="repo-search-label">
+          <span class="sr-only" data-i18n="repo_search_label">Cari repository</span>
+          <input id="repo-search" type="search" placeholder="Cari nama atau deskripsi repository..." data-i18n-placeholder="repo_search_placeholder">
+        </label>
       </div>
+      <div id="repo-list" class="grid repo-grid" aria-live="polite">
+        <article class="card project repo-placeholder">Memuat daftar repository Arfoxcode...</article>
+      </div>
+      <p id="repo-error" class="repo-error" hidden></p>
     </section>
 
     <section id="stack" class="section stack-section">
