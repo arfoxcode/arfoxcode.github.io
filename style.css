@@ -442,3 +442,9 @@ footer {
   .repo-search-label { width: 100%; }
   .repo-grid { grid-template-columns: 1fr; }
 }
+
+/* Application icons in repository cards */
+.repo-app-icon { width: 4.25rem; height: 4.25rem; flex: 0 0 4.25rem; display: grid; place-items: center; overflow: hidden; margin-bottom: 1rem; border-radius: 1.2rem; border: 1px solid rgba(255,255,255,0.13); background: linear-gradient(145deg, rgba(250,204,21,0.18), rgba(56,189,248,0.14)); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+.repo-app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.repo-app-icon span { font-size: 2rem; line-height: 1; }
+.repo-card h3 { font-size: 1.08rem; }
