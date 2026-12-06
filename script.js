@@ -45,6 +45,7 @@ const translations = {
 
 let activeLanguage = "id";
 let allRepositories = [];
+let repositoriesLoaded = false;
 
 function t(key) {
   return translations[activeLanguage][key] || translations.id[key] || key;
@@ -64,7 +65,7 @@ function applyLanguage(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === activeLanguage);
   });
-  renderRepositories();
+  if (repositoriesLoaded) renderRepositories();
   try { localStorage.setItem("site-lang", activeLanguage); } catch (_) {}
 }
 
@@ -131,7 +132,7 @@ async function loadRepositories() {
   const list = document.getElementById("repo-list");
   const error = document.getElementById("repo-error");
   try {
-    const response = await fetch("https://api.github.com/users/arfoxcode/repos?type=owner&sort=updated&per_page=100", {
+    const response = await fetch("https://api.github.com/users/arfoxcode/repos?sort=updated&per_page=100", {
       headers: { Accept: "application/vnd.github+json" }
     });
     if (!response.ok) throw new Error("GitHub API returned " + response.status);
@@ -139,10 +140,11 @@ async function loadRepositories() {
     allRepositories = data
       .filter((repo) => repo && repo.private === false)
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+    repositoriesLoaded = true;
     if (error) error.hidden = true;
     renderRepositories();
   } catch (err) {
-    if (list) list.replaceChildren(makeElement("article", "card project repo-placeholder", t("repo_error")));
+    // Keep the built-in repository links visible when the public API is unavailable.
     if (error) {
       error.textContent = t("repo_error");
       error.hidden = false;
