@@ -24,7 +24,7 @@
 
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -67,8 +67,8 @@
         </div>
 
         <div class="language-switch" aria-label="Language switcher">
-          <button type="button" class="lang-btn" data-lang="id">ID</button>
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" onclick="window.applyLanguage && window.applyLanguage('id')" aria-label="Switch to Indonesian">ID</button>
+          <button type="button" class="lang-btn active" data-lang="en" onclick="window.applyLanguage && window.applyLanguage('en')" aria-label="Switch to English">EN</button>
         </div>
       </div>
     </nav>
@@ -242,6 +242,6 @@
     <p><span data-i18n="footer_prefix">©</span> <span id="year"></span> Arfoxcode. <span data-i18n="footer_text">Dibuat sederhana, karena portfolio tidak perlu memakai jas dan dasi.</span></p>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
