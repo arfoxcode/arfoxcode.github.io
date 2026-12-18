@@ -43,16 +43,16 @@ const translations = {
   }
 };
 
-let activeLanguage = "id";
+let activeLanguage = "en";
 let allRepositories = [];
 let repositoriesLoaded = false;
 
 function t(key) {
-  return translations[activeLanguage][key] || translations.id[key] || key;
+  return translations[activeLanguage][key] || translations.en[key] || key;
 }
 
 function applyLanguage(lang) {
-  activeLanguage = translations[lang] ? lang : "id";
+  activeLanguage = translations[lang] ? lang : "en";
   document.documentElement.lang = activeLanguage;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -192,8 +192,7 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
 });
 document.getElementById("repo-search")?.addEventListener("input", renderRepositories);
 
-let savedLang = "id";
-try { savedLang = localStorage.getItem("site-lang") || "id"; } catch (_) {}
-const browserLang = navigator.language && navigator.language.toLowerCase().startsWith("id") ? "id" : "en";
-applyLanguage(savedLang || browserLang);
+let savedLang = "en";
+try { savedLang = localStorage.getItem("site-lang") || "en"; } catch (_) {}
+applyLanguage(savedLang);
 loadRepositories();
