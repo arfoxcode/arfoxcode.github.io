@@ -87,7 +87,8 @@ const repositoryIcons = {
   "floating-ebook-reader": { emoji: "📚" },
   "notif-logs": { emoji: "🔔" },
   "novelringan-reader-flask": { emoji: "📖" },
-  "rotation-lock": { emoji: "🔒" }
+  "rotation-lock": { emoji: "🔒" },
+  runner: { image: "https://raw.githubusercontent.com/arfoxcode/runner/main/icon.png", emoji: "▶️" }
 };
 
 function createRepositoryIcon(repo) {
@@ -98,6 +99,7 @@ function createRepositoryIcon(repo) {
     image.src = config.image;
     image.alt = "Ikon " + repo.name;
     image.loading = "lazy";
+    image.decoding = "async";
     image.onerror = () => icon.replaceChildren(makeElement("span", "", config.emoji));
     icon.appendChild(image);
   } else {
@@ -105,6 +107,7 @@ function createRepositoryIcon(repo) {
   }
   return icon;
 }
+
 function renderRepositories() {
   const list = document.getElementById("repo-list");
   const search = document.getElementById("repo-search");
@@ -134,7 +137,7 @@ function renderRepositories() {
     const meta = makeElement("div", "repo-meta");
     const language = repo.language || "Open source";
     meta.append(makeElement("span", "", language));
-    meta.append(makeElement("span", "", "★ " + repo.stargazers_count + " " + t("repo_stars")));
+    meta.append(makeElement("span", "", "★ " + repo.stargazers_count + " " + t("repo_stars)));
     const updated = new Date(repo.updated_at);
     if (!Number.isNaN(updated.getTime())) {
       meta.append(makeElement("span", "", updated.toLocaleDateString(activeLanguage === "id" ? "id-ID" : "en-US")));
@@ -159,7 +162,6 @@ function renderRepositories() {
 }
 
 async function loadRepositories() {
-  const list = document.getElementById("repo-list");
   const error = document.getElementById("repo-error");
   try {
     const response = await fetch("https://api.github.com/users/arfoxcode/repos?sort=updated&per_page=100", {
@@ -174,7 +176,6 @@ async function loadRepositories() {
     if (error) error.hidden = true;
     renderRepositories();
   } catch (err) {
-    // Keep the built-in repository links visible when the public API is unavailable.
     if (error) {
       error.textContent = t("repo_error");
       error.hidden = false;
