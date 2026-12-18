@@ -24,7 +24,7 @@
 
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -242,6 +242,73 @@
     <p><span data-i18n="footer_prefix">©</span> <span id="year"></span> Arfoxcode. <span data-i18n="footer_text">Dibuat sederhana, karena portfolio tidak perlu memakai jas dan dasi.</span></p>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
+  <script>
+    (() => {
+      const text = {
+        en: {
+          nav_projects:"Repositories", nav_stack:"Stack", nav_about:"About", nav_contact:"Contact",
+          hero_title:"Arfoxcode builds small, sharp, and useful Android tools.",
+          hero_desc:"Explore all public Arfoxcode repositories, from Android apps to open-source experiments.",
+          hero_github:"View GitHub", hero_projects:"Explore Repositories",
+          profile_desc:"Developer who builds utility apps, logging tools, automation experiments, and local readers.",
+          projects_eyebrow:"Open source", projects_title:"All public repositories",
+          projects_note:"This list is fetched directly from GitHub and refreshed automatically when the page loads.",
+          repo_loading:"Loading public repositories...", repo_search_label:"Search repositories",
+          repo_search_placeholder:"Search repository names or descriptions...",
+          stack_eyebrow:"Stack", stack_title:"Technologies often used",
+          about_eyebrow:"About", about_title:"Simple first, improved later.",
+          about_desc:"This page is the Arfoxcode portfolio hub. Public repositories are fetched directly from the GitHub API so new projects appear without manually editing the list.",
+          contact_title:"Contact & Links", contact_desc:"Find projects, code, and other updates here.",
+          footer_text:"Built simply, because a portfolio does not need a suit and tie."
+        },
+        id: {
+          nav_projects:"Repository", nav_stack:"Stack", nav_about:"Tentang", nav_contact:"Kontak",
+          hero_title:"Arfoxcode membangun tool Android kecil yang tajam dan berguna.",
+          hero_desc:"Tempat untuk menjelajahi seluruh repository publik Arfoxcode, mulai dari aplikasi Android hingga eksperimen open source.",
+          hero_github:"Lihat GitHub", hero_projects:"Jelajahi Repository",
+          profile_desc:"Developer yang suka membangun aplikasi utilitas, logging, otomasi, dan reader lokal.",
+          projects_eyebrow:"Open source", projects_title:"Semua repository publik",
+          projects_note:"Daftar ini diambil langsung dari GitHub dan diperbarui otomatis saat halaman dibuka.",
+          repo_loading:"Memuat repository publik...", repo_search_label:"Cari repository",
+          repo_search_placeholder:"Cari nama atau deskripsi repository...",
+          stack_eyebrow:"Stack", stack_title:"Teknologi yang sering dipakai",
+          about_eyebrow:"Tentang", about_title:"Sederhana dulu, berkembang nanti.",
+          about_desc:"Halaman ini menjadi pusat portofolio Arfoxcode. Daftar repository publik ditarik langsung dari GitHub API agar proyek baru ikut tampil tanpa perlu mengedit daftar secara manual.",
+          contact_title:"Kontak & Link", contact_desc:"Temukan proyek, kode, dan update lain di sini.",
+          footer_text:"Dibuat sederhana, karena portfolio tidak perlu memakai jas dan dasi."
+        }
+      };
+      function setLanguage(language) {
+        const lang = text[language] ? language : "en";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.getAttribute("data-i18n");
+          if (text[lang][key]) element.textContent = text[lang][key];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+          const key = element.getAttribute("data-i18n-placeholder");
+          if (key === "repo_search_placeholder") {
+            element.placeholder = text[lang][key];
+          }
+        });
+        document.querySelectorAll(".lang-btn").forEach((button) => {
+          button.classList.toggle("active", button.dataset.lang === lang);
+        });
+        try { localStorage.setItem("site-lang", lang); } catch (_) {}
+        window.__portfolioLanguage = lang;
+      }
+      window.setPortfolioLanguage = setLanguage;
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        button.addEventListener("click", () => setLanguage(button.dataset.lang));
+      });
+      let initial = "en";
+      try {
+        const saved = localStorage.getItem("site-lang");
+        if (saved === "id" || saved === "en") initial = saved;
+      } catch (_) {}
+      setLanguage(initial);
+    })();
+  </script>
 </body>
 </html>
