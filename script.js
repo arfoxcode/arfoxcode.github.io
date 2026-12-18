@@ -69,6 +69,8 @@ function applyLanguage(lang) {
   try { localStorage.setItem("site-lang", activeLanguage); } catch (_) {}
 }
 
+window.applyLanguage = applyLanguage;
+
 function makeElement(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
