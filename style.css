@@ -529,3 +529,38 @@ footer {
     justify-self: center;
   }
 }
+
+
+/* GitHub account performance dashboard */
+.github-performance { border-top: 1px solid var(--line); }
+.performance-profile { display:flex; align-items:center; gap:1rem; padding:1.1rem 1.25rem; margin:1.25rem 0; }
+.performance-profile img { width:4rem; height:4rem; border-radius:1.2rem; border:1px solid rgba(129,140,248,.5); }
+.performance-profile h3 { margin:0 0 .2rem; font-size:1.1rem; }
+.performance-profile h3 span { color:var(--muted); font-size:.88rem; font-weight:500; }
+.performance-profile p { margin:0 0 .25rem; color:var(--muted); font-size:.9rem; }
+.performance-profile a,.performance-featured a { color:#a5b4fc; font-weight:700; }
+.performance-live { margin-left:auto; color:#86efac; font-size:.72rem; font-weight:800; letter-spacing:.1em; white-space:nowrap; }
+.performance-live i { display:inline-block; width:.48rem; height:.48rem; margin-right:.35rem; border-radius:50%; background:#4ade80; box-shadow:0 0 12px #4ade80; }
+.performance-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.85rem; }
+.performance-stat { padding:1.1rem; min-width:0; }
+.performance-stat span { display:block; color:var(--muted); font-size:.82rem; min-height:2.5em; }
+.performance-stat strong { display:block; margin:.35rem 0; font-size:clamp(1.65rem,3vw,2.3rem); letter-spacing:-.06em; }
+.performance-stat small { color:var(--muted); font-size:.72rem; }
+.performance-featured { display:flex; align-items:center; justify-content:space-between; padding:1.2rem 1.35rem; margin-top:.85rem; }
+.performance-featured h3,.contribution-heading h3 { margin:.25rem 0 .45rem; }
+.performance-kicker { color:#a5b4fc; font-size:.7rem; font-weight:800; letter-spacing:.15em; }
+.performance-star { font-size:2rem; color:#facc15; }
+.contribution-card { margin-top:.85rem; padding:1.25rem; }
+.contribution-heading { display:flex; align-items:end; justify-content:space-between; gap:1rem; }
+.contribution-caption,.contribution-note,.performance-status { color:var(--muted); font-size:.8rem; }
+.contribution-scroll { overflow-x:auto; padding:.8rem 0; }
+.contribution-scroll img { display:block; width:100%; min-width:650px; height:auto; }
+.contribution-note { margin:0; }
+.performance-status { margin-top:1rem; }
+@media(max-width:900px) { .performance-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) {
+  .performance-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .performance-profile { align-items:flex-start; flex-wrap:wrap; }
+  .performance-live { margin-left:0; }
+  .contribution-heading { align-items:flex-start; flex-direction:column; gap:0; }
+}
