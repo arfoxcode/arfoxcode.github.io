@@ -24,7 +24,7 @@
 
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -100,6 +100,41 @@
           <span>GitHub Pages</span>
         </div>
       </aside>
+    </section>
+
+
+    <section id="performance" class="section github-performance">
+      <div class="section-head">
+        <p class="eyebrow">Developer analytics</p>
+        <h2>GitHub Account Performance</h2>
+        <p class="section-note">Ringkasan performa akun dan repository publik Arfoxcode.</p>
+      </div>
+      <div class="performance-profile card">
+        <img id="github-profile-avatar" src="https://github.com/arfoxcode.png" alt="Avatar GitHub Arfoxcode" loading="lazy">
+        <div>
+          <h3>Arfoxcode <span>@arfoxcode</span></h3>
+          <p>Open-source developer profile</p>
+          <a href="https://github.com/arfoxcode" target="_blank" rel="noopener noreferrer">Buka profil GitHub ↗</a>
+        </div>
+        <span class="performance-live"><i></i> LIVE DATA</span>
+      </div>
+      <div class="performance-grid">
+        <article class="card performance-stat"><span>👥 Followers</span><strong id="github-followers">--</strong><small>Pengikut akun</small></article>
+        <article class="card performance-stat"><span>➕ Following</span><strong id="github-following">--</strong><small>Akun yang diikuti</small></article>
+        <article class="card performance-stat"><span>📦 Public repositories</span><strong id="github-public-repos">--</strong><small>Repository publik</small></article>
+        <article class="card performance-stat"><span>⭐ Total stars</span><strong id="github-stars">--</strong><small>Stars pada repository milik sendiri</small></article>
+        <article class="card performance-stat"><span>🍴 Total forks</span><strong id="github-forks">--</strong><small>Fork dari repository milik sendiri</small></article>
+      </div>
+      <article class="card performance-featured">
+        <div><span class="performance-kicker">TOP REPOSITORY</span><h3>Repository paling populer</h3><a id="github-top-repo" href="https://github.com/arfoxcode" target="_blank" rel="noopener noreferrer" hidden></a></div>
+        <span class="performance-star">★</span>
+      </article>
+      <article class="card contribution-card">
+        <div class="contribution-heading"><div><span class="performance-kicker">ACTIVITY</span><h3>Contribution graph</h3></div><span class="contribution-caption">Aktivitas kontribusi GitHub</span></div>
+        <div class="contribution-scroll"><img src="https://ghchart.rshah.org/8b5cf6/arfoxcode" alt="Grafik kontribusi GitHub Arfoxcode" loading="lazy"></div>
+        <p class="contribution-note">Grafik kontribusi dimuat dari layanan visualisasi pihak ketiga. Jumlah kontribusi tidak dihitung dari GitHub REST API profil.</p>
+      </article>
+      <p id="github-performance-status" class="section-note performance-status" aria-live="polite">Mengambil statistik terbaru dari GitHub...</p>
     </section>
 
     <section id="projects" class="section">
@@ -243,6 +278,7 @@
   </footer>
 
   <script src="script.js?v=8"></script>
+  <script src="performance.js?v=1" defer></script>
   <script>
     (() => {
       const text = {
